@@ -1,37 +1,37 @@
 import React, { useState, useEffect, useRef } from "react";
-import axios from 'axios';
-import { 
-  Menu, 
-  X, 
-  Home, 
-  BarChart3, 
-  FileText, 
-  GraduationCap, 
-  Target, 
-  Shield, 
-  MessageSquare, 
-  Bell, 
-  Search, 
-  ChevronDown, 
-  Settings, 
-  LogOut, 
+import axios from "axios";
+import {
+  Menu,
+  X,
+  Home,
+  BarChart3,
+  FileText,
+  GraduationCap,
+  Target,
+  Shield,
+  MessageSquare,
+  Bell,
+  Search,
+  ChevronDown,
+  Settings,
+  LogOut,
   User,
   Sparkles,
   Zap,
   Trash2,
-  CheckCheck
+  CheckCheck,
 } from "lucide-react";
-import {Link} from 'react-router-dom'
+import { Link } from "react-router-dom";
 
 // Create API instance
 const api = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  baseURL: "http://localhost:5000/api",
   withCredentials: true,
 });
 
 // Add interceptor to inject token
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem('authToken');
+  const token = localStorage.getItem("authToken");
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -44,7 +44,7 @@ const Navbar = () => {
   const [user, setUser] = useState(null);
   const [showProfileMenu, setShowProfileMenu] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
-  
+
   // Notification State
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
@@ -58,8 +58,8 @@ const Navbar = () => {
         // Logic handled by the backdrop div, but good to have cleanup
       }
     };
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
   // Fetch notifications when user logs in or notification menu opens
@@ -73,8 +73,8 @@ const Navbar = () => {
   }, [isLoggedIn]);
 
   const checkLoginStatus = () => {
-    const token = localStorage.getItem('authToken');
-    const userStr = localStorage.getItem('user');
+    const token = localStorage.getItem("authToken");
+    const userStr = localStorage.getItem("user");
     if (token && userStr) {
       setIsLoggedIn(true);
       setUser(JSON.parse(userStr));
@@ -86,13 +86,13 @@ const Navbar = () => {
 
   const fetchNotifications = async () => {
     try {
-      const response = await api.get('/notifications');
+      const response = await api.get("/notifications");
       if (response.data.success) {
         setNotifications(response.data.notifications);
         setUnreadCount(response.data.unreadCount);
       }
     } catch (error) {
-      console.error('Error fetching notifications:', error);
+      console.error("Error fetching notifications:", error);
     }
   };
 
@@ -100,41 +100,41 @@ const Navbar = () => {
     try {
       await api.put(`/notifications/${notificationId}/read`);
       // Update local state
-      setNotifications(prev => prev.map(n => 
-        n._id === notificationId ? { ...n, isRead: true } : n
-      ));
-      setUnreadCount(prev => Math.max(0, prev - 1));
+      setNotifications((prev) =>
+        prev.map((n) => (n._id === notificationId ? { ...n, isRead: true } : n))
+      );
+      setUnreadCount((prev) => Math.max(0, prev - 1));
     } catch (error) {
-      console.error('Error marking notification as read:', error);
+      console.error("Error marking notification as read:", error);
     }
   };
 
   const markAllAsRead = async () => {
     try {
-      await api.put('/notifications/read-all');
-      setNotifications(prev => prev.map(n => ({ ...n, isRead: true })));
+      await api.put("/notifications/read-all");
+      setNotifications((prev) => prev.map((n) => ({ ...n, isRead: true })));
       setUnreadCount(0);
     } catch (error) {
-      console.error('Error marking all as read:', error);
+      console.error("Error marking all as read:", error);
     }
   };
 
   const clearAllNotifications = async () => {
     try {
-      await api.delete('/notifications');
+      await api.delete("/notifications");
       setNotifications([]);
       setUnreadCount(0);
     } catch (error) {
-      console.error('Error clearing notifications:', error);
+      console.error("Error clearing notifications:", error);
     }
   };
 
   const handleLogout = () => {
-    localStorage.removeItem('authToken');
-    localStorage.removeItem('user');
+    localStorage.removeItem("authToken");
+    localStorage.removeItem("user");
     setIsLoggedIn(false);
     setUser(null);
-    window.location.href = '/auth';
+    window.location.href = "/auth";
   };
 
   // Format time helper
@@ -142,24 +142,33 @@ const Navbar = () => {
     const date = new Date(dateString);
     const now = new Date();
     const diffInSeconds = Math.floor((now - date) / 1000);
-    
-    if (diffInSeconds < 60) return 'Just now';
+
+    if (diffInSeconds < 60) return "Just now";
     if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)}m ago`;
-    if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)}h ago`;
+    if (diffInSeconds < 86400)
+      return `${Math.floor(diffInSeconds / 3600)}h ago`;
     return `${Math.floor(diffInSeconds / 86400)}d ago`;
   };
 
   // Get notification icon based on type
   const getNotificationIcon = (type) => {
     switch (type) {
-      case 'warning': return '⚠️';
-      case 'suspension': return '🚫';
-      case 'ban': return '⛔';
-      case 'message': return '💬';
-      case 'reply': return '↩️';
-      case 'mention': return '👋';
-      case 'job': return '💼';
-      default: return '📢';
+      case "warning":
+        return "⚠️";
+      case "suspension":
+        return "🚫";
+      case "ban":
+        return "⛔";
+      case "message":
+        return "💬";
+      case "reply":
+        return "↩️";
+      case "mention":
+        return "👋";
+      case "job":
+        return "💼";
+      default:
+        return "📢";
     }
   };
 
@@ -289,9 +298,9 @@ const Navbar = () => {
               <Link to="/" className="flex items-center gap-2 group">
                 <div className="relative">
                   <div className="w-14 h-12 bg-white rounded-lg flex items-center justify-center transform transition-all duration-300 group-hover:scale-110 shadow-lg overflow-hidden">
-                    <img 
-                      src="/logo.png" 
-                      alt="PitchDeck Logo" 
+                    <img
+                      src="/logo.png"
+                      alt="PitchDeck Logo"
                       className="w-full h-full object-contain"
                     />
                   </div>
@@ -313,7 +322,7 @@ const Navbar = () => {
                 Home
               </Link>
 
-              {(user?.role === 'admin' || user?.role === 'moderator') && (
+              {(user?.role === "admin" || user?.role === "moderator") && (
                 <>
                   <Link
                     to="/analytics"
@@ -332,13 +341,6 @@ const Navbar = () => {
                 </>
               )}
 
-              <Link
-                to="/cv"
-                className="nav-link flex items-center gap-2 text-gray-700 text-sm font-semibold px-4 py-2 rounded-xl hover:bg-gradient-to-r hover:from-indigo-50 hover:to-pink-50 hover:text-indigo-600"
-              >
-                <FileText size={18} />
-                Resume
-              </Link>
 
               <Link
                 to="/student"
@@ -346,6 +348,13 @@ const Navbar = () => {
               >
                 <GraduationCap size={18} />
                 Student Hub
+              </Link>
+              <Link
+                to="/cv"
+                className="nav-link flex items-center gap-2 text-gray-700 text-sm font-semibold px-4 py-2 rounded-xl hover:bg-gradient-to-r hover:from-indigo-50 hover:to-pink-50 hover:text-indigo-600"
+              >
+                <FileText size={18} />
+                Resume
               </Link>
 
               <Link
@@ -396,7 +405,9 @@ const Navbar = () => {
                       <div className="dropdown-enter absolute right-0 mt-3 w-96 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50">
                         <div className="px-5 py-4 bg-gradient-to-r from-purple-50 to-violet-50 border-b border-gray-100 flex items-center justify-between">
                           <div className="flex items-center gap-2">
-                            <h3 className="font-bold text-gray-900 text-lg">Notifications</h3>
+                            <h3 className="font-bold text-gray-900 text-lg">
+                              Notifications
+                            </h3>
                             {unreadCount > 0 && (
                               <span className="px-2 py-0.5 bg-purple-100 text-purple-700 text-xs font-bold rounded-full">
                                 {unreadCount} new
@@ -404,14 +415,14 @@ const Navbar = () => {
                             )}
                           </div>
                           <div className="flex gap-3">
-                            <button 
+                            <button
                               onClick={markAllAsRead}
                               className="text-xs text-purple-600 font-semibold hover:text-purple-700 transition-colors flex items-center gap-1"
                               title="Mark all as read"
                             >
                               <CheckCheck size={14} /> Mark all read
                             </button>
-                            <button 
+                            <button
                               onClick={clearAllNotifications}
                               className="text-xs text-red-500 font-semibold hover:text-red-600 transition-colors flex items-center gap-1"
                               title="Clear all"
@@ -420,20 +431,25 @@ const Navbar = () => {
                             </button>
                           </div>
                         </div>
-                        
+
                         <div className="max-h-96 overflow-y-auto">
                           {notifications.length === 0 ? (
                             <div className="p-8 text-center text-gray-500">
-                              <Bell size={32} className="mx-auto mb-2 opacity-20" />
+                              <Bell
+                                size={32}
+                                className="mx-auto mb-2 opacity-20"
+                              />
                               <p>No notifications yet</p>
                             </div>
                           ) : (
-                            notifications.map(notif => (
+                            notifications.map((notif) => (
                               <div
                                 key={notif._id}
-                                onClick={() => !notif.isRead && markAsRead(notif._id)}
+                                onClick={() =>
+                                  !notif.isRead && markAsRead(notif._id)
+                                }
                                 className={`px-5 py-4 hover:bg-gray-50 cursor-pointer border-b border-gray-50 transition-all ${
-                                  !notif.isRead ? 'bg-indigo-50/30' : ''
+                                  !notif.isRead ? "bg-indigo-50/30" : ""
                                 }`}
                               >
                                 <div className="flex items-start gap-3">
@@ -441,12 +457,22 @@ const Navbar = () => {
                                     {getNotificationIcon(notif.type)}
                                   </div>
                                   <div className="flex-1">
-                                    <p className={`text-sm ${!notif.isRead ? 'font-bold text-gray-900' : 'text-gray-700'}`}>
+                                    <p
+                                      className={`text-sm ${
+                                        !notif.isRead
+                                          ? "font-bold text-gray-900"
+                                          : "text-gray-700"
+                                      }`}
+                                    >
                                       {notif.message}
                                     </p>
                                     <p className="text-xs text-gray-400 mt-1.5 flex justify-between">
                                       <span>{formatTime(notif.createdAt)}</span>
-                                      {notif.type === 'warning' && <span className="text-red-500 font-bold">Action Required</span>}
+                                      {notif.type === "warning" && (
+                                        <span className="text-red-500 font-bold">
+                                          Action Required
+                                        </span>
+                                      )}
                                     </p>
                                   </div>
                                   {!notif.isRead && (
@@ -472,9 +498,13 @@ const Navbar = () => {
                     >
                       <div className="profile-avatar w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold text-sm shadow-md overflow-hidden">
                         {user?.avatar ? (
-                          <img src={user.avatar} alt="Profile" className="w-full h-full object-cover" />
+                          <img
+                            src={user.avatar}
+                            alt="Profile"
+                            className="w-full h-full object-cover"
+                          />
                         ) : (
-                          user?.name?.charAt(0).toUpperCase() || 'U'
+                          user?.name?.charAt(0).toUpperCase() || "U"
                         )}
                       </div>
                       <ChevronDown size={16} className="text-gray-600" />
@@ -484,10 +514,15 @@ const Navbar = () => {
                     {showProfileMenu && (
                       <div className="dropdown-enter absolute right-0 mt-3 w-64 bg-white rounded-2xl shadow-2xl border border-gray-100 overflow-hidden z-50">
                         <div className="px-5 py-4 bg-gradient-to-r from-indigo-50 to-pink-50 border-b border-gray-100">
-                          <p className="font-bold text-gray-900 truncate">{user?.name || 'User'}</p>
-                          <p className="text-xs text-gray-600 mt-1 truncate">{user?.email}</p>
+                          <p className="font-bold text-gray-900 truncate">
+                            {user?.name || "User"}
+                          </p>
+                          <p className="text-xs text-gray-600 mt-1 truncate">
+                            {user?.email}
+                          </p>
                           <span className="inline-block mt-2 px-2 py-0.5 bg-white/50 rounded text-xs font-semibold text-indigo-600 border border-indigo-100">
-                            {user?.role?.charAt(0).toUpperCase() + user?.role?.slice(1)}
+                            {user?.role?.charAt(0).toUpperCase() +
+                              user?.role?.slice(1)}
                           </span>
                         </div>
                         <div className="py-2">
@@ -559,14 +594,22 @@ const Navbar = () => {
                   <div className="flex items-center gap-3">
                     <div className="profile-avatar w-12 h-12 rounded-xl flex items-center justify-center text-white font-bold shadow-md overflow-hidden">
                       {user?.avatar ? (
-                        <img src={user.avatar} alt="Profile" className="w-full h-full object-cover" />
+                        <img
+                          src={user.avatar}
+                          alt="Profile"
+                          className="w-full h-full object-cover"
+                        />
                       ) : (
-                        user?.name?.charAt(0).toUpperCase() || 'U'
+                        user?.name?.charAt(0).toUpperCase() || "U"
                       )}
                     </div>
                     <div className="overflow-hidden">
-                      <p className="font-bold text-gray-900 text-sm truncate">{user?.name}</p>
-                      <p className="text-xs text-gray-600 truncate">{user?.email}</p>
+                      <p className="font-bold text-gray-900 text-sm truncate">
+                        {user?.name}
+                      </p>
+                      <p className="text-xs text-gray-600 truncate">
+                        {user?.email}
+                      </p>
                     </div>
                   </div>
                 </div>
@@ -580,7 +623,7 @@ const Navbar = () => {
                 <span className="text-sm">Home</span>
               </a>
 
-              {(user?.role === 'admin' || user?.role === 'moderator') && (
+              {(user?.role === "admin" || user?.role === "moderator") && (
                 <>
                   <Link
                     to="/analytics"
@@ -622,7 +665,7 @@ const Navbar = () => {
                 <Target size={20} />
                 <span className="text-sm">Tracker</span>
               </Link>
-               <Link
+              <Link
                 to="/chat-forum"
                 className="nav-link flex items-center gap-2 text-gray-700 text-sm font-semibold px-4 py-2 rounded-xl hover:bg-gradient-to-r hover:from-indigo-50 hover:to-pink-50 hover:text-indigo-600"
               >

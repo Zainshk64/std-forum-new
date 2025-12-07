@@ -34,6 +34,7 @@ import {
   Kanban,
   Archive,
   Target,
+  Home,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 // ==================== API SERVICE ====================
@@ -587,7 +588,7 @@ export default function ApplicationTracker() {
             </div>
             <h1 className="text-2xl font-bold">App<span className="gradient-text">Track</span></h1>
           </div> */}
-          <Link to="/">
+          <Link to="/student">
             <img
               src="https://res.cloudinary.com/daljxhxzf/image/upload/v1764182404/logo2_vdzczy.png"
               alt="PitchDeck Logo"
@@ -600,6 +601,13 @@ export default function ApplicationTracker() {
         </div>
 
         <nav className="p-4 space-y-2">
+           <Link
+            to="/student"
+            className="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-gray-700 sidebar-item"
+          >
+            <Home size={20} />
+            <span>Back to Dashbaord</span>
+          </Link>
           {[
             { view: "dashboard", label: "Dashboard", icon: LayoutDashboard },
             { view: "kanban", label: "Kanban Board", icon: Kanban },
@@ -609,7 +617,7 @@ export default function ApplicationTracker() {
             <button
               key={view}
               onClick={() => setActiveView(view)}
-              className={`sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm ${
+              className={`sidebar-item w-full cursor-pointer flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm ${
                 activeView === view ? "active text-white" : "text-gray-700"
               }`}
             >

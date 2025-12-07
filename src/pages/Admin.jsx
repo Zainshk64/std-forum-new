@@ -26,6 +26,8 @@ import {
   ArrowUpDown,
   Sparkles,
   Home,
+  BarChart3,
+  MessageSquare,
 } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 
@@ -446,7 +448,7 @@ export default function AdminDashboard() {
                   Pitch<span className="gradient-text">Deck</span>
                 </h1>
               </div> */}
-              <Link to="/">
+              <Link to="/admin">
                 <img
                   src="https://res.cloudinary.com/daljxhxzf/image/upload/v1764182404/logo2_vdzczy.png"
                   alt="PitchDeck Logo"
@@ -528,6 +530,20 @@ export default function AdminDashboard() {
                 <Clock size={20} />
                 <span>Deadline Tracking</span>
               </button>
+              <Link
+                to="/analytics"
+                className="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm"
+              >
+                <BarChart3 size={18} />
+                Analytics
+              </Link>
+              <Link
+                to="/chat-forum"
+                className="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm"
+              >
+                <MessageSquare size={18} />
+                Chat Forum
+              </Link>
               <button
                 onClick={handleLogout}
                 className="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-red-600 hover:bg-red-50"

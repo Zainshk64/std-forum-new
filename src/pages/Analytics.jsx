@@ -1768,7 +1768,7 @@ export default function Analytics() {
               Pitch<span className="gradient-text">Deck</span>
             </h1>
           </div> */}
-          <Link to="/">
+          <Link to="/admin">
             <img
               src="https://res.cloudinary.com/daljxhxzf/image/upload/v1764182404/logo2_vdzczy.png"
               alt="PitchDeck Logo"
@@ -1781,13 +1781,13 @@ export default function Analytics() {
         </div>
 
         <nav className="p-4 space-y-2">
-          <button
-            onClick={() => (window.location.href = "/")}
+          <Link
+          to='/admin'
             className="w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-gray-700 sidebar-item"
           >
             <Home size={20} />
-            <span>Back to Home</span>
-          </button>
+            <span>Back to Dashbaord</span>
+          </Link>
 
           <button
             onClick={() => setActiveView("dashboard")}

@@ -40,6 +40,7 @@ import {
   BookOpen,
   School,
   Loader2,
+  MessageSquare,
 } from "lucide-react";
 
 // API Configuration
@@ -561,7 +562,6 @@ export default function StudentDashboard() {
         : "Pending",
       color: studentData.profile?.university?.isVerified
         ? "from-[#B2D2E0] to-[#7CBDD8]"
-
         : "from-yellow-500 to-yellow-600",
     },
   ];
@@ -698,37 +698,23 @@ export default function StudentDashboard() {
       )}
 
       {/* Sidebar */}
-      <div className="fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-200 z-40 shadow-lg overflow-y-auto">
-        <div className="p-6 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-violet-50">
-          {/* <div className="flex items-center gap-2 mb-2">
-            <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-violet-600 rounded-xl flex items-center justify-center shadow-lg">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <h1 className="text-2xl font-bold">
-              Pitch<span className="gradient-text">Deck</span>
-            </h1>
-          </div> */}
-          <Link to="/">
+      <div className="fixed left-0 top-0 h-full w-64 bg-white border-r border-gray-200 z-40 shadow-lg flex flex-col">
+        {/* TOP LOGO SECTION (Fixed) */}
+        <div className="p-6 border-b border-gray-200 bg-gradient-to-r from-purple-50 to-violet-50 flex-shrink-0">
+          <Link to="/student">
             <img
               src="https://res.cloudinary.com/daljxhxzf/image/upload/v1764182404/logo2_vdzczy.png"
               alt="PitchDeck Logo"
               className="h-10"
             />
           </Link>
-          <p className="text-sm  mt-3 text-gray-500 font-medium">
+          <p className="text-sm mt-3 text-gray-500 font-medium">
             Student Portal
           </p>
         </div>
 
-        <nav className="p-4 space-y-2">
-          {/* <button
-            onClick={() => navigate('/home')}
-            className="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-gray-700 hover:bg-purple-50"
-          >
-            <Home size={20} />
-            <span>Back to Home</span>
-          </button> */}
-
+        {/* MIDDLE NAVIGATION (Scrollable only this part) */}
+        <nav className="flex-1 overflow-y-auto px-4 py-3 space-y-2 custom-scroll">
           {[
             {
               key: "profile-overview",
@@ -766,7 +752,7 @@ export default function StudentDashboard() {
             <button
               key={key}
               onClick={() => setActiveView(key)}
-              className={`sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm ${
+              className={`sidebar-item w-full cursor-pointer flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm ${
                 activeView === key ? "active text-white" : "text-gray-700"
               }`}
             >
@@ -775,17 +761,41 @@ export default function StudentDashboard() {
             </button>
           ))}
 
+          <Link
+            to="/chat-forum"
+            className="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm"
+          >
+            <MessageSquare size={18} />
+            Chat Forum
+          </Link>
+
+          <Link
+            to="/cv"
+            className="sidebar-item w-full cursor-pointer flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm"
+          >
+            <FileText size={18} />
+            Resume
+          </Link>
+
+          <Link
+            to="/tracker"
+            className="sidebar-item w-full cursor-pointer flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm"
+          >
+            <Target size={18} />
+            Tracker
+          </Link>
+
           <button
             onClick={handleLogout}
-            className="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-red-600 hover:bg-red-50"
+            className="sidebar-item cursor-pointer w-full flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm text-red-600 hover:bg-red-50"
           >
             <LogOut size={20} />
             <span>Logout</span>
           </button>
         </nav>
 
-        {/* Profile Sidebar Footer */}
-        <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-200 bg-gradient-to-br from-purple-50 to-violet-50">
+        {/* FOOTER PROFILE (Fixed) */}
+        <div className="p-4 border-t border-gray-200 bg-gradient-to-br from-purple-50 to-violet-50 flex-shrink-0">
           <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-white/50">
             {refreshing ? (
               <div className="w-10 h-10 rounded-xl bg-gray-200 skeleton"></div>
@@ -802,6 +812,7 @@ export default function StudentDashboard() {
                   : "U"}
               </div>
             )}
+
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold text-gray-900 truncate">
                 {studentData.name || "User"}

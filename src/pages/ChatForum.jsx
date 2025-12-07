@@ -35,6 +35,7 @@ import {
   Edit3,
   Check,
   Tag,
+  Home,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -58,14 +59,52 @@ import ChatPanel from "../components/ChatForum/ChatPanel";
 
 // ============ CONSTANTS ============
 const CATEGORIES = [
-  { id: "Careers", name: "Careers", icon: TrendingUp, description: "Jobs, internships, application tips" },
-  { id: "Study Help", name: "Study Help", icon: FileText, description: "Subject support and study groups" },
-  { id: "Interests", name: "Interests", icon: Star, description: "Hobbies and personal interests" },
-  { id: "General", name: "General", icon: Users, description: "General discussions" },
-  { id: "Announcements", name: "Announcements", icon: Bell, description: "Important announcements" },
+  {
+    id: "Careers",
+    name: "Careers",
+    icon: TrendingUp,
+    description: "Jobs, internships, application tips",
+  },
+  {
+    id: "Study Help",
+    name: "Study Help",
+    icon: FileText,
+    description: "Subject support and study groups",
+  },
+  {
+    id: "Interests",
+    name: "Interests",
+    icon: Star,
+    description: "Hobbies and personal interests",
+  },
+  {
+    id: "General",
+    name: "General",
+    icon: Users,
+    description: "General discussions",
+  },
+  {
+    id: "Announcements",
+    name: "Announcements",
+    icon: Bell,
+    description: "Important announcements",
+  },
 ];
 
-const FORUM_ICONS = ["💬", "📚", "💼", "🎯", "🚀", "💡", "🔥", "⭐", "📝", "🎓", "💻", "🌟"];
+const FORUM_ICONS = [
+  "💬",
+  "📚",
+  "💼",
+  "🎯",
+  "🚀",
+  "💡",
+  "🔥",
+  "⭐",
+  "📝",
+  "🎓",
+  "💻",
+  "🌟",
+];
 
 // ============ TOAST COMPONENT ============
 const Toast = ({ message, type = "error", onClose }) => {
@@ -74,8 +113,14 @@ const Toast = ({ message, type = "error", onClose }) => {
     return () => clearTimeout(timer);
   }, [onClose]);
 
-  const bgColor = type === "success" ? "bg-green-500" : type === "error" ? "bg-red-500" : "bg-blue-500";
-  const Icon = type === "success" ? Check : type === "error" ? AlertOctagon : Bell;
+  const bgColor =
+    type === "success"
+      ? "bg-green-500"
+      : type === "error"
+      ? "bg-red-500"
+      : "bg-blue-500";
+  const Icon =
+    type === "success" ? Check : type === "error" ? AlertOctagon : Bell;
 
   return (
     <motion.div
@@ -86,7 +131,10 @@ const Toast = ({ message, type = "error", onClose }) => {
     >
       <Icon size={20} />
       <p className="font-medium">{message}</p>
-      <button onClick={onClose} className="ml-2 p-1 rounded-lg hover:bg-white/20 transition-colors">
+      <button
+        onClick={onClose}
+        className="ml-2 p-1 rounded-lg hover:bg-white/20 transition-colors"
+      >
         <X size={16} />
       </button>
     </motion.div>
@@ -96,13 +144,25 @@ const Toast = ({ message, type = "error", onClose }) => {
 // ============ LOADING SPINNER ============
 const LoadingSpinner = ({ size = "default", text = "Loading..." }) => (
   <div className="flex flex-col items-center justify-center py-12">
-    <Loader2 className={`animate-spin text-purple-600 ${size === "small" ? "w-6 h-6" : "w-10 h-10"}`} />
+    <Loader2
+      className={`animate-spin text-purple-600 ${
+        size === "small" ? "w-6 h-6" : "w-10 h-10"
+      }`}
+    />
     <p className="text-sm text-gray-500 mt-3">{text}</p>
   </div>
 );
 
 // ============ TOP BAR ============
-const TopBar = ({ onSearch, search, onMenuClick, isMobile, onNewThread, isAdmin, onNewForum }) => (
+const TopBar = ({
+  onSearch,
+  search,
+  onMenuClick,
+  isMobile,
+  onNewThread,
+  isAdmin,
+  onNewForum,
+}) => (
   <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-6">
     <div className="flex items-center gap-4">
       {isMobile && (
@@ -118,7 +178,9 @@ const TopBar = ({ onSearch, search, onMenuClick, isMobile, onNewThread, isAdmin,
           <span className="text-gray-800">Community </span>
           <span className="gradient-text">Forum</span>
         </h2>
-        <p className="text-sm text-gray-500 mt-1">Discuss, share, and grow together</p>
+        <p className="text-sm text-gray-500 mt-1">
+          Discuss, share, and grow together
+        </p>
       </div>
     </div>
 
@@ -130,9 +192,12 @@ const TopBar = ({ onSearch, search, onMenuClick, isMobile, onNewThread, isAdmin,
           placeholder="Search threads..."
           className="w-full sm:w-72 lg:w-80 pl-11 pr-4 py-3 rounded-xl border border-gray-200 bg-white shadow-sm text-sm focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all duration-300"
         />
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+        <Search
+          className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"
+          size={18}
+        />
       </div>
-      
+
       {isAdmin && (
         <button
           onClick={onNewForum}
@@ -141,15 +206,18 @@ const TopBar = ({ onSearch, search, onMenuClick, isMobile, onNewThread, isAdmin,
           <Plus size={18} /> Forum
         </button>
       )}
-      
+
       <button
         onClick={onNewThread}
         className="hidden sm:inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 font-medium text-sm"
       >
         <Plus size={18} /> New Thread
       </button>
-      
-      <button onClick={onNewThread} className="sm:hidden p-3 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-xl shadow-lg shadow-purple-500/25">
+
+      <button
+        onClick={onNewThread}
+        className="sm:hidden p-3 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-xl shadow-lg shadow-purple-500/25"
+      >
         <Plus size={20} />
       </button>
     </div>
@@ -180,7 +248,8 @@ const Sidebar = ({
       <div className="p-6 border-b border-gray-100">
         <div className="flex items-center justify-between">
           <div>
-            <Link to="/">
+            <Link to={`${isAdminUser ? '/admin' : '/student'}`}
+            >
               <img
                 src="https://res.cloudinary.com/daljxhxzf/image/upload/v1764182404/logo2_vdzczy.png"
                 alt="PitchDeck Logo"
@@ -190,7 +259,10 @@ const Sidebar = ({
             <p className="text-sm mt-3 text-gray-500 font-medium">Chat Forum</p>
           </div>
           {isMobile && (
-            <button onClick={onClose} className="p-2 rounded-lg hover:bg-gray-100 transition-colors">
+            <button
+              onClick={onClose}
+              className="p-2 rounded-lg hover:bg-gray-100 transition-colors"
+            >
               <X size={20} className="text-gray-500" />
             </button>
           )}
@@ -199,7 +271,17 @@ const Sidebar = ({
 
       {/* Navigation */}
       <nav className="p-4 flex-1 overflow-y-auto">
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 px-3">Main Menu</p>
+
+        <Link 
+        to={`${isAdminUser ? '/admin' : '/student'}`}
+          className="w-full flex items-center cursor-pointer gap-3 px-4 py-3 mb-3 rounded-xl font-semibold text-sm text-gray-700 sidebar-item"
+        >
+          <Home size={20} />
+          <span>Back to Dashbaord</span>
+        </Link>
+        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 px-3">
+          Main Menu
+        </p>
 
         <button
           onClick={() => {
@@ -214,12 +296,18 @@ const Sidebar = ({
         >
           <LayoutDashboard size={18} />
           <span>All Forums</span>
-          <span className={`ml-auto text-xs px-2 py-1 rounded-full ${activeForumId === "all" ? "bg-white/20" : "bg-gray-100"}`}>
+          <span
+            className={`ml-auto text-xs px-2 py-1 rounded-full ${
+              activeForumId === "all" ? "bg-white/20" : "bg-gray-100"
+            }`}
+          >
             {forums.length}
           </span>
         </button>
 
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 mt-6 px-3">Forums</p>
+        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 mt-6 px-3">
+          Forums
+        </p>
 
         {loadingForums ? (
           <div className="px-4 py-8">
@@ -245,15 +333,27 @@ const Sidebar = ({
                     <span className="text-lg">{forum.icon || "💬"}</span>
                     <div className="text-left flex-1 min-w-0">
                       <div className="font-medium truncate">{forum.name}</div>
-                      <div className={`text-xs truncate ${activeForumId === forum._id ? "text-white/70" : "text-gray-400"}`}>
+                      <div
+                        className={`text-xs truncate ${
+                          activeForumId === forum._id
+                            ? "text-white/70"
+                            : "text-gray-400"
+                        }`}
+                      >
                         {forum.description}
                       </div>
                     </div>
-                    <span className={`text-xs px-2 py-1 rounded-full flex-shrink-0 ${activeForumId === forum._id ? "bg-white/20" : "bg-gray-100"}`}>
+                    <span
+                      className={`text-xs px-2 py-1 rounded-full flex-shrink-0 ${
+                        activeForumId === forum._id
+                          ? "bg-white/20"
+                          : "bg-gray-100"
+                      }`}
+                    >
                       {forum.threadCount || 0}
                     </span>
                   </button>
-                  
+
                   {/* Admin Edit Button */}
                   {isAdminUser && (
                     <button
@@ -272,7 +372,9 @@ const Sidebar = ({
           </div>
         )}
 
-        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 mt-6 px-3">Quick Actions</p>
+        <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3 mt-6 px-3">
+          Quick Actions
+        </p>
 
         <div className="space-y-1">
           <button className="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm text-gray-600 hover:bg-purple-50 transition-all duration-300">
@@ -297,8 +399,12 @@ const Sidebar = ({
             {user?.name?.[0] ?? "U"}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-gray-800 truncate">{user?.name ?? "Student User"}</p>
-            <p className="text-xs text-gray-500 capitalize">{user?.role ?? "Member"}</p>
+            <p className="text-sm font-bold text-gray-800 truncate">
+              {user?.name ?? "Student User"}
+            </p>
+            <p className="text-xs text-gray-500 capitalize">
+              {user?.role ?? "Member"}
+            </p>
           </div>
           <button className="p-2 rounded-lg hover:bg-gray-100 transition-colors">
             <LogOut size={16} className="text-gray-400" />
@@ -349,11 +455,15 @@ const StatsCard = ({ icon: Icon, label, value, trend, color }) => (
     className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm hover:shadow-lg transition-all duration-300"
   >
     <div className="flex items-center justify-between">
-      <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center shadow-lg`}>
+      <div
+        className={`w-12 h-12 rounded-xl bg-gradient-to-br ${color} flex items-center justify-center shadow-lg`}
+      >
         <Icon size={22} className="text-white" />
       </div>
       {trend && (
-        <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">{trend}</span>
+        <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">
+          {trend}
+        </span>
       )}
     </div>
     <div className="mt-4">
@@ -378,14 +488,20 @@ const ThreadCard = ({ thread, onOpen, onVote, onReport, votingThreadId }) => {
         <div className="flex items-start justify-between gap-3 mb-3">
           <div className="flex items-center gap-3">
             {authorAvatar ? (
-              <img src={authorAvatar} alt={authorName} className="w-10 h-10 rounded-xl object-cover shadow-md" />
+              <img
+                src={authorAvatar}
+                alt={authorName}
+                className="w-10 h-10 rounded-xl object-cover shadow-md"
+              />
             ) : (
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center text-white text-sm font-bold shadow-md">
                 {authorName[0]}
               </div>
             )}
             <div>
-              <p className="font-semibold text-gray-800 text-sm">{authorName}</p>
+              <p className="font-semibold text-gray-800 text-sm">
+                {authorName}
+              </p>
               <p className="text-xs text-gray-400">
                 {new Date(thread.createdAt).toLocaleDateString("en-US", {
                   month: "short",
@@ -396,7 +512,9 @@ const ThreadCard = ({ thread, onOpen, onVote, onReport, votingThreadId }) => {
             </div>
           </div>
           {thread.isPinned && (
-            <span className="px-2 py-1 bg-amber-100 text-amber-700 text-xs rounded-full font-medium">📌 Pinned</span>
+            <span className="px-2 py-1 bg-amber-100 text-amber-700 text-xs rounded-full font-medium">
+              📌 Pinned
+            </span>
           )}
         </div>
 
@@ -407,13 +525,18 @@ const ThreadCard = ({ thread, onOpen, onVote, onReport, votingThreadId }) => {
         >
           {thread.title}
         </h3>
-        <p className="text-sm text-gray-500 leading-relaxed line-clamp-2 mb-3">{thread.content}</p>
+        <p className="text-sm text-gray-500 leading-relaxed line-clamp-2 mb-3">
+          {thread.content}
+        </p>
 
         {/* Tags */}
         {thread.tags && thread.tags.length > 0 && (
           <div className="flex flex-wrap gap-1.5 mb-3">
             {thread.tags.slice(0, 3).map((tag, idx) => (
-              <span key={idx} className="px-2 py-0.5 bg-purple-50 text-purple-600 text-xs rounded-full">
+              <span
+                key={idx}
+                className="px-2 py-0.5 bg-purple-50 text-purple-600 text-xs rounded-full"
+              >
                 #{tag}
               </span>
             ))}
@@ -438,7 +561,11 @@ const ThreadCard = ({ thread, onOpen, onVote, onReport, votingThreadId }) => {
               disabled={votingThreadId === thread._id}
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-green-50 text-green-600 hover:bg-green-100 transition-colors text-sm font-medium disabled:opacity-50"
             >
-              {votingThreadId === thread._id ? <Loader2 size={14} className="animate-spin" /> : <ThumbsUp size={14} />}
+              {votingThreadId === thread._id ? (
+                <Loader2 size={14} className="animate-spin" />
+              ) : (
+                <ThumbsUp size={14} />
+              )}
               {thread.upvotes?.length || 0}
             </button>
             <button
@@ -508,18 +635,28 @@ const ThreadView = ({
               {thread.isPinned && <span className="text-amber-500">📌</span>}
               {thread.isLocked && <span className="text-red-500">🔒</span>}
             </div>
-            <h3 className="text-xl font-bold text-gray-800 leading-tight mb-2">{thread.title}</h3>
+            <h3 className="text-xl font-bold text-gray-800 leading-tight mb-2">
+              {thread.title}
+            </h3>
             <div className="flex items-center gap-3">
               {authorAvatar ? (
-                <img src={authorAvatar} alt={authorName} className="w-8 h-8 rounded-lg object-cover" />
+                <img
+                  src={authorAvatar}
+                  alt={authorName}
+                  className="w-8 h-8 rounded-lg object-cover"
+                />
               ) : (
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-violet-500 flex items-center justify-center text-white text-xs font-bold">
                   {authorName[0]}
                 </div>
               )}
               <div>
-                <p className="text-sm font-medium text-gray-700">{authorName}</p>
-                <p className="text-xs text-gray-400">{new Date(thread.createdAt).toLocaleString()}</p>
+                <p className="text-sm font-medium text-gray-700">
+                  {authorName}
+                </p>
+                <p className="text-xs text-gray-400">
+                  {new Date(thread.createdAt).toLocaleString()}
+                </p>
               </div>
             </div>
           </div>
@@ -529,7 +666,11 @@ const ThreadView = ({
               disabled={votingThreadId === thread._id}
               className="flex items-center gap-1.5 px-3 py-2 rounded-lg bg-white border border-gray-200 text-green-600 hover:bg-green-50 transition-colors text-sm font-medium disabled:opacity-50"
             >
-              {votingThreadId === thread._id ? <Loader2 size={16} className="animate-spin" /> : <ThumbsUp size={16} />}
+              {votingThreadId === thread._id ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                <ThumbsUp size={16} />
+              )}
               {thread.upvotes?.length || 0}
             </button>
             <button
@@ -547,7 +688,10 @@ const ThreadView = ({
                 <Trash size={16} />
               </button>
             )}
-            <button onClick={onClose} className="p-2 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 transition-colors">
+            <button
+              onClick={onClose}
+              className="p-2 rounded-lg bg-white border border-gray-200 hover:bg-gray-50 transition-colors"
+            >
               <X size={18} className="text-gray-500" />
             </button>
           </div>
@@ -556,13 +700,18 @@ const ThreadView = ({
 
       {/* Content */}
       <div className="p-5">
-        <p className="text-gray-600 leading-relaxed whitespace-pre-wrap">{thread.content}</p>
+        <p className="text-gray-600 leading-relaxed whitespace-pre-wrap">
+          {thread.content}
+        </p>
 
         {/* Tags */}
         {thread.tags && thread.tags.length > 0 && (
           <div className="flex flex-wrap gap-2 mt-4">
             {thread.tags.map((tag, idx) => (
-              <span key={idx} className="px-3 py-1 bg-purple-50 text-purple-600 text-sm rounded-full flex items-center gap-1">
+              <span
+                key={idx}
+                className="px-3 py-1 bg-purple-50 text-purple-600 text-sm rounded-full flex items-center gap-1"
+              >
                 <Tag size={12} /> {tag}
               </span>
             ))}
@@ -605,15 +754,23 @@ const ThreadView = ({
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-3">
                       {replyAvatar ? (
-                        <img src={replyAvatar} alt={replyAuthor} className="w-8 h-8 rounded-lg object-cover" />
+                        <img
+                          src={replyAvatar}
+                          alt={replyAuthor}
+                          className="w-8 h-8 rounded-lg object-cover"
+                        />
                       ) : (
                         <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-400 to-violet-400 flex items-center justify-center text-white text-xs font-bold">
                           {replyAuthor[0]}
                         </div>
                       )}
                       <div>
-                        <p className="text-sm font-medium text-gray-700">{replyAuthor}</p>
-                        <p className="text-xs text-gray-400">{new Date(r.createdAt).toLocaleString()}</p>
+                        <p className="text-sm font-medium text-gray-700">
+                          {replyAuthor}
+                        </p>
+                        <p className="text-xs text-gray-400">
+                          {new Date(r.createdAt).toLocaleString()}
+                        </p>
                       </div>
                     </div>
                     <div className="flex items-center gap-1">
@@ -623,9 +780,13 @@ const ThreadView = ({
                       >
                         <ThumbsUp size={12} />
                       </button>
-                      <span className="text-xs text-gray-500">{r.upvotes?.length || 0}</span>
+                      <span className="text-xs text-gray-500">
+                        {r.upvotes?.length || 0}
+                      </span>
                       <button
-                        onClick={() => onVoteReply(thread._id, r._id, "downvote")}
+                        onClick={() =>
+                          onVoteReply(thread._id, r._id, "downvote")
+                        }
                         className="p-1 rounded hover:bg-red-50 text-red-500 transition-colors"
                       >
                         <ThumbsDown size={12} />
@@ -639,7 +800,9 @@ const ThreadView = ({
           ) : (
             <div className="text-center py-8">
               <MessageSquare size={40} className="text-gray-300 mx-auto mb-3" />
-              <p className="text-sm text-gray-500">No replies yet. Be the first to respond!</p>
+              <p className="text-sm text-gray-500">
+                No replies yet. Be the first to respond!
+              </p>
             </div>
           )}
         </div>
@@ -652,22 +815,30 @@ const ThreadView = ({
               onChange={(e) => setReply(e.target.value)}
               placeholder="Write a thoughtful reply..."
               className="flex-1 px-4 py-3 border border-gray-200 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all duration-300 text-sm"
-              onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && handleSubmit()}
+              onKeyDown={(e) =>
+                e.key === "Enter" && !e.shiftKey && handleSubmit()
+              }
             />
             <button
               onClick={handleSubmit}
               disabled={submittingReply || !reply.trim()}
               className="inline-flex items-center gap-2 px-5 py-3 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-xl hover:shadow-purple-500/30 transition-all duration-300 font-medium text-sm disabled:opacity-50"
             >
-              {submittingReply ? <Loader2 size={16} className="animate-spin" /> : <Send size={16} />}
+              {submittingReply ? (
+                <Loader2 size={16} className="animate-spin" />
+              ) : (
+                <Send size={16} />
+              )}
               Reply
             </button>
           </div>
         )}
-        
+
         {thread.isLocked && (
           <div className="text-center py-4 bg-amber-50 rounded-xl">
-            <p className="text-sm text-amber-700">🔒 This thread is locked. No new replies allowed.</p>
+            <p className="text-sm text-amber-700">
+              🔒 This thread is locked. No new replies allowed.
+            </p>
           </div>
         )}
       </div>
@@ -686,7 +857,9 @@ const EmptyThreadState = ({ onNewThread }) => (
       <FileText size={32} className="text-purple-500" />
     </div>
     <h3 className="font-bold text-gray-800 mb-2">Select a Thread</h3>
-    <p className="text-sm text-gray-500 mb-4">Choose a thread from the list to view details and join the discussion</p>
+    <p className="text-sm text-gray-500 mb-4">
+      Choose a thread from the list to view details and join the discussion
+    </p>
     <button
       onClick={onNewThread}
       className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-xl shadow-lg shadow-purple-500/25 hover:shadow-xl transition-all duration-300 font-medium text-sm"
@@ -714,7 +887,12 @@ const ForumModal = ({ isOpen, onClose, onSubmit, forum = null, loading }) => {
         icon: forum.icon || "💬",
       });
     } else {
-      setFormData({ name: "", description: "", category: "General", icon: "💬" });
+      setFormData({
+        name: "",
+        description: "",
+        category: "General",
+        icon: "💬",
+      });
     }
   }, [forum, isOpen]);
 
@@ -740,11 +918,16 @@ const ForumModal = ({ isOpen, onClose, onSubmit, forum = null, loading }) => {
                 <MessageSquare size={20} className="text-white" />
               </div>
               <div>
-                <h4 className="font-bold text-gray-800">{forum ? "Edit Forum" : "Create New Forum"}</h4>
+                <h4 className="font-bold text-gray-800">
+                  {forum ? "Edit Forum" : "Create New Forum"}
+                </h4>
                 <p className="text-xs text-gray-500">Admin only action</p>
               </div>
             </div>
-            <button onClick={onClose} className="p-2 rounded-lg hover:bg-white/50 transition-colors">
+            <button
+              onClick={onClose}
+              className="p-2 rounded-lg hover:bg-white/50 transition-colors"
+            >
               <X size={18} className="text-gray-500" />
             </button>
           </div>
@@ -752,11 +935,15 @@ const ForumModal = ({ isOpen, onClose, onSubmit, forum = null, loading }) => {
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Forum Name</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Forum Name
+            </label>
             <input
               type="text"
               value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, name: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all"
               placeholder="Enter forum name"
               required
@@ -764,10 +951,14 @@ const ForumModal = ({ isOpen, onClose, onSubmit, forum = null, loading }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Description</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Description
+            </label>
             <textarea
               value={formData.description}
-              onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all resize-none"
               rows={3}
               placeholder="Describe this forum"
@@ -776,10 +967,14 @@ const ForumModal = ({ isOpen, onClose, onSubmit, forum = null, loading }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Category
+            </label>
             <select
               value={formData.category}
-              onChange={(e) => setFormData({ ...formData, category: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, category: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all bg-white"
             >
               {CATEGORIES.map((cat) => (
@@ -791,7 +986,9 @@ const ForumModal = ({ isOpen, onClose, onSubmit, forum = null, loading }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Icon</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Icon
+            </label>
             <div className="flex flex-wrap gap-2">
               {FORUM_ICONS.map((icon) => (
                 <button
@@ -883,7 +1080,10 @@ const ThreadModal = ({ isOpen, onClose, onSubmit, forums, loading }) => {
                 <p className="text-xs text-gray-500">Start a discussion</p>
               </div>
             </div>
-            <button onClick={onClose} className="p-2 rounded-lg hover:bg-white/50 transition-colors">
+            <button
+              onClick={onClose}
+              className="p-2 rounded-lg hover:bg-white/50 transition-colors"
+            >
               <X size={18} className="text-gray-500" />
             </button>
           </div>
@@ -891,10 +1091,14 @@ const ThreadModal = ({ isOpen, onClose, onSubmit, forums, loading }) => {
 
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Select Forum</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Select Forum
+            </label>
             <select
               value={formData.forumId}
-              onChange={(e) => setFormData({ ...formData, forumId: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, forumId: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all bg-white"
               required
             >
@@ -907,11 +1111,15 @@ const ThreadModal = ({ isOpen, onClose, onSubmit, forums, loading }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Thread Title</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Thread Title
+            </label>
             <input
               type="text"
               value={formData.title}
-              onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all"
               placeholder="What's your question or topic?"
               required
@@ -919,10 +1127,14 @@ const ThreadModal = ({ isOpen, onClose, onSubmit, forums, loading }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Content</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Content
+            </label>
             <textarea
               value={formData.content}
-              onChange={(e) => setFormData({ ...formData, content: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, content: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all resize-none"
               rows={5}
               placeholder="Describe your topic in detail..."
@@ -931,11 +1143,15 @@ const ThreadModal = ({ isOpen, onClose, onSubmit, forums, loading }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">Tags (comma separated)</label>
+            <label className="block text-sm font-medium text-gray-700 mb-2">
+              Tags (comma separated)
+            </label>
             <input
               type="text"
               value={formData.tags}
-              onChange={(e) => setFormData({ ...formData, tags: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, tags: e.target.value })
+              }
               className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-400 transition-all"
               placeholder="e.g., javascript, react, beginner"
             />
@@ -990,10 +1206,15 @@ const ReportModal = ({ open, onClose, onSubmit, target }) => {
               </div>
               <div>
                 <h4 className="font-bold text-gray-800">Report Content</h4>
-                <p className="text-xs text-gray-500">Help us keep the community safe</p>
+                <p className="text-xs text-gray-500">
+                  Help us keep the community safe
+                </p>
               </div>
             </div>
-            <button onClick={onClose} className="p-2 rounded-lg hover:bg-white/50 transition-colors">
+            <button
+              onClick={onClose}
+              className="p-2 rounded-lg hover:bg-white/50 transition-colors"
+            >
               <X size={18} className="text-gray-500" />
             </button>
           </div>
@@ -1001,7 +1222,8 @@ const ReportModal = ({ open, onClose, onSubmit, target }) => {
 
         <div className="p-6">
           <p className="text-sm text-gray-600 mb-4">
-            Please explain the reason for reporting this content. Our moderation team will review it within 24 hours.
+            Please explain the reason for reporting this content. Our moderation
+            team will review it within 24 hours.
           </p>
           <textarea
             value={reason}
@@ -1036,7 +1258,6 @@ const ReportModal = ({ open, onClose, onSubmit, target }) => {
 
 // ============ CHAT PANEL (Placeholder for next integration) ============
 
-
 // ============ MAIN COMPONENT ============
 export default function ChatForum() {
   // User state
@@ -1053,7 +1274,12 @@ export default function ChatForum() {
   const [selectedThread, setSelectedThread] = useState(null);
   const [activeForumId, setActiveForumId] = useState("all");
   const [search, setSearch] = useState("");
-  const [pagination, setPagination] = useState({ total: 0, pages: 1, current: 1, limit: 20 });
+  const [pagination, setPagination] = useState({
+    total: 0,
+    pages: 1,
+    current: 1,
+    limit: 20,
+  });
 
   // Loading states
   const [loadingForums, setLoadingForums] = useState(true);
@@ -1136,7 +1362,9 @@ export default function ChatForum() {
     try {
       const data = await getForumById(forumId, page, 20);
       setThreads(data.threads || []);
-      setPagination(data.pagination || { total: 0, pages: 1, current: 1, limit: 20 });
+      setPagination(
+        data.pagination || { total: 0, pages: 1, current: 1, limit: 20 }
+      );
     } catch (error) {
       showToast(error.message || "Failed to fetch threads");
     } finally {
@@ -1156,7 +1384,9 @@ export default function ChatForum() {
         }
       }
       // Sort by latest activity
-      allThreads.sort((a, b) => new Date(b.lastActivity) - new Date(a.lastActivity));
+      allThreads.sort(
+        (a, b) => new Date(b.lastActivity) - new Date(a.lastActivity)
+      );
       setThreads(allThreads.slice(0, 20));
     } catch (error) {
       showToast(error.message || "Failed to fetch threads");
@@ -1170,9 +1400,17 @@ export default function ChatForum() {
     setLoadingThreads(true);
     try {
       const forumId = activeForumId !== "all" ? activeForumId : "";
-      const data = await searchThreads(query, forumId, "", pagination.current, 20);
+      const data = await searchThreads(
+        query,
+        forumId,
+        "",
+        pagination.current,
+        20
+      );
       setThreads(data.threads || []);
-      setPagination(data.pagination || { total: 0, pages: 1, current: 1, limit: 20 });
+      setPagination(
+        data.pagination || { total: 0, pages: 1, current: 1, limit: 20 }
+      );
     } catch (error) {
       showToast(error.message || "Search failed");
     } finally {
@@ -1209,8 +1447,14 @@ export default function ChatForum() {
           if (t._id === threadId) {
             return {
               ...t,
-              upvotes: voteType === "upvote" ? [...(t.upvotes || []), user.id] : t.upvotes,
-              downvotes: voteType === "downvote" ? [...(t.downvotes || []), user.id] : t.downvotes,
+              upvotes:
+                voteType === "upvote"
+                  ? [...(t.upvotes || []), user.id]
+                  : t.upvotes,
+              downvotes:
+                voteType === "downvote"
+                  ? [...(t.downvotes || []), user.id]
+                  : t.downvotes,
             };
           }
           return t;
@@ -1328,12 +1572,18 @@ export default function ChatForum() {
 
   // Stats calculation
   const totalThreads = threads.length;
-  const totalReplies = threads.reduce((acc, t) => acc + (t.replies?.length || 0), 0);
+  const totalReplies = threads.reduce(
+    (acc, t) => acc + (t.replies?.length || 0),
+    0
+  );
 
   return (
     <div
       className="min-h-screen bg-gradient-to-br from-slate-50 via-purple-50/30 to-violet-50/50"
-      style={{ fontFamily: "'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif" }}
+      style={{
+        fontFamily:
+          "'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif",
+      }}
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
@@ -1376,7 +1626,13 @@ export default function ChatForum() {
 
       {/* Toast */}
       <AnimatePresence>
-        {toast && <Toast message={toast.message} type={toast.type} onClose={() => setToast(null)} />}
+        {toast && (
+          <Toast
+            message={toast.message}
+            type={toast.type}
+            onClose={() => setToast(null)}
+          />
+        )}
       </AnimatePresence>
 
       {/* Sidebar */}
@@ -1434,7 +1690,12 @@ export default function ChatForum() {
             <StatsCard
               icon={TrendingUp}
               label="Active Today"
-              value={threads.filter((t) => new Date(t.lastActivity) > new Date(Date.now() - 86400000)).length}
+              value={
+                threads.filter(
+                  (t) =>
+                    new Date(t.lastActivity) > new Date(Date.now() - 86400000)
+                ).length
+              }
               color="from-orange-500 to-amber-500 shadow-orange-500/30"
             />
           </div>
@@ -1480,7 +1741,9 @@ export default function ChatForum() {
               ) : (
                 <div className="text-center py-12 bg-white rounded-2xl border border-gray-100">
                   <Search size={48} className="text-gray-300 mx-auto mb-4" />
-                  <h3 className="font-bold text-gray-800 mb-2">No threads found</h3>
+                  <h3 className="font-bold text-gray-800 mb-2">
+                    No threads found
+                  </h3>
                   <p className="text-sm text-gray-500 mb-4">
                     {activeForumId === "all"
                       ? "Be the first to start a discussion!"
@@ -1499,18 +1762,29 @@ export default function ChatForum() {
               {pagination.pages > 1 && (
                 <div className="flex items-center justify-between bg-white rounded-2xl p-4 border border-gray-100 shadow-sm">
                   <p className="text-sm text-gray-500">
-                    Showing page <span className="font-semibold text-gray-700">{pagination.current}</span> of{" "}
-                    <span className="font-semibold text-gray-700">{pagination.pages}</span>
+                    Showing page{" "}
+                    <span className="font-semibold text-gray-700">
+                      {pagination.current}
+                    </span>{" "}
+                    of{" "}
+                    <span className="font-semibold text-gray-700">
+                      {pagination.pages}
+                    </span>
                   </p>
                   <div className="flex items-center gap-2">
                     <button
-                      onClick={() => handlePageChange(Number(pagination.current) - 1)}
+                      onClick={() =>
+                        handlePageChange(Number(pagination.current) - 1)
+                      }
                       disabled={Number(pagination.current) <= 1}
                       className="p-2 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors disabled:opacity-50"
                     >
                       <ChevronLeft size={18} className="text-gray-500" />
                     </button>
-                    {Array.from({ length: Math.min(5, pagination.pages) }, (_, i) => i + 1).map((page) => (
+                    {Array.from(
+                      { length: Math.min(5, pagination.pages) },
+                      (_, i) => i + 1
+                    ).map((page) => (
                       <button
                         key={page}
                         onClick={() => handlePageChange(page)}
@@ -1524,7 +1798,9 @@ export default function ChatForum() {
                       </button>
                     ))}
                     <button
-                      onClick={() => handlePageChange(Number(pagination.current) + 1)}
+                      onClick={() =>
+                        handlePageChange(Number(pagination.current) + 1)
+                      }
                       disabled={Number(pagination.current) >= pagination.pages}
                       className="p-2 rounded-xl border border-gray-200 hover:bg-gray-50 transition-colors disabled:opacity-50"
                     >
@@ -1556,11 +1832,14 @@ export default function ChatForum() {
                     votingThreadId={votingThreadId}
                   />
                 ) : (
-                  <EmptyThreadState key="empty-state" onNewThread={() => setShowThreadModal(true)} />
+                  <EmptyThreadState
+                    key="empty-state"
+                    onNewThread={() => setShowThreadModal(true)}
+                  />
                 )}
               </AnimatePresence>
 
-              <ChatPanel/>
+              <ChatPanel />
               {/* // onOpenConversation={(conv) => showToast(`Opening conversation with ${conv.with.name}...`, "info")} */}
             </div>
           </div>
