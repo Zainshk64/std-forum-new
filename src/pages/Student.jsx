@@ -43,7 +43,7 @@ import {
 } from "lucide-react";
 
 // API Configuration
-const API_URL = import.meta.env.VITE_API_URL || "https://std-backend-production.up.railway.app/api";
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 // Axios instance configured for cookie-based auth
 const api = axios.create({

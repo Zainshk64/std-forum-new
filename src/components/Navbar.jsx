@@ -25,7 +25,7 @@ import {Link} from 'react-router-dom'
 
 // Create API instance
 const api = axios.create({
-  baseURL: 'https://std-backend-production.up.railway.app/api',
+  baseURL: 'http://localhost:5000/api',
   withCredentials: true,
 });
 

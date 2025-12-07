@@ -37,7 +37,7 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 // ==================== API SERVICE ====================
-const API_BASE_URL = "https://std-backend-production.up.railway.app/api";
+const API_BASE_URL = "http://localhost:5000/api";
 
 const apiService = {
   getToken: () => localStorage.getItem("authToken"),

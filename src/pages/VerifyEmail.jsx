@@ -14,7 +14,7 @@ export default function VerifyEmail() {
 
   const verifyEmail = async () => {
     try {
-      const response = await fetch(`https://std-backend-production.up.railway.app/api/profile/verify-email/${token}`, {
+      const response = await fetch(`http://localhost:5000/api/profile/verify-email/${token}`, {
         method: 'GET',
         credentials: 'include',
       });

@@ -2,7 +2,7 @@
 import { io } from 'socket.io-client';
 
 // Base URL for API
-const BASE_URL = 'https://std-backend-production.up.railway.app';
+const BASE_URL = 'http://localhost:5000';
 
 // ============ HELPER FUNCTIONS ============
 

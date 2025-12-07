@@ -71,7 +71,7 @@ import { Link } from "react-router";
 import toast, { Toaster } from "react-hot-toast";
 
 // API Configuration
-const API_BASE_URL = "https://std-backend-production.up.railway.app";
+const API_BASE_URL = "http://localhost:5000";
 
 // Helper function for API calls with auth
 const apiCall = async (endpoint, options = {}) => {

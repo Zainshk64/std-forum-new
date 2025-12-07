@@ -60,8 +60,7 @@ function AppContent() {
       
       <Routes>
         {/* Public Routes */}
-        {/* <Route path="/" element={<Home />} /> */}
-        <Route path="/" element={<Auth />}/>
+        <Route path="/" element={<Home />} />
         <Route path="/auth" element={<Auth />} />
         <Route path="/verify-email/:token" element={<VerifyEmail />} />
         {/* <Route path="/" element={<Navigate to="/home" />} /> */}

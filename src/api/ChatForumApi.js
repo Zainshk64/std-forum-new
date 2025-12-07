@@ -1,17 +1,62 @@
 // ChatForumApi.js
 // Base URL for API
-const BASE_URL = 'https://std-backend-production.up.railway.app';
+const BASE_URL = 'http://localhost:5000';
 
 // ============ HELPER FUNCTIONS ============
 
 // Get token from localStorage
 const getToken = () => localStorage.getItem('authToken');
 
-// Get user role from localStorage
-export const getUserRole = () => JSON.parse(localStorage.getItem('role')); // 'admin' or 'student'
+// Get user from localStorage
+export const getUser = () => {
+  try {
+    const userStr = localStorage.getItem('user');
+    return userStr ? JSON.parse(userStr) : null;
+  } catch (e) {
+    return null;
+  }
+};
+
+// Get user role from localStorage - FIXED
+export const getUserRole = () => {
+  // First try to get from user object (more reliable)
+  const user = getUser();
+  if (user?.role) return user.role;
+  
+  // Fallback to role in localStorage
+  const role = localStorage.getItem('role');
+  if (!role) return null;
+  
+  // Handle both JSON stringified and plain string
+  try {
+    return JSON.parse(role);
+  } catch (e) {
+    return role;
+  }
+};
+
+// Get user ID
+export const getUserId = () => {
+  // First try to get from user object
+  const user = getUser();
+  if (user?.id) return user.id;
+  
+  // Fallback to userId in localStorage
+  const userId = localStorage.getItem('userId');
+  if (!userId) return null;
+  
+  try {
+    return JSON.parse(userId);
+  } catch (e) {
+    return userId;
+  }
+};
 
 // Check if user is admin
-export const isAdmin = () => getUserRole() === 'admin';
+export const isAdmin = () => {
+  const role = getUserRole();
+  return role === 'admin' || role === 'moderator';
+};
 
 // Default headers with auth
 const getHeaders = () => ({
@@ -25,8 +70,10 @@ const handleResponse = async (response) => {
   
   if (!response.ok) {
     if (response.status === 401) {
-      localStorage.removeItem('token');
+      localStorage.removeItem('authToken');
+      localStorage.removeItem('user');
       localStorage.removeItem('role');
+      localStorage.removeItem('userId');
       window.location.href = '/auth';
     }
     throw new Error(data.message || 'Something went wrong');
@@ -150,7 +197,7 @@ export const voteOnThread = async (threadId, voteType) => {
     const response = await fetch(`${BASE_URL}/api/threads/${threadId}/vote`, {
       method: 'POST',
       headers: getHeaders(),
-      body: JSON.stringify({ voteType }) // 'upvote' or 'downvote'
+      body: JSON.stringify({ voteType })
     });
     return await handleResponse(response);
   } catch (error) {
@@ -225,7 +272,9 @@ const ChatForumApi = {
   searchThreads,
   deleteThread,
   // Helpers
+  getUser,
   getUserRole,
+  getUserId,
   isAdmin
 };
 

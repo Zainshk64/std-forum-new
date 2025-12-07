@@ -53,7 +53,7 @@ export default function Auth() {
     universityName: ''
   });
 
-  const API_BASE_URL = 'https://std-backend-production.up.railway.app/api/auth';
+  const API_BASE_URL = 'http://localhost:5000/api/auth';
 
   useEffect(() => {
     resetForm();

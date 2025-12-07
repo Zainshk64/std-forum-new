@@ -32,7 +32,7 @@ import { Link, useNavigate } from "react-router";
 // Axios instance for API calls (with credentials for JWT cookie)
 const createApiInstance = () => {
   const api = axios.create({
-    baseURL: "https://std-backend-production.up.railway.app/api",
+    baseURL: "http://localhost:5000/api",
     withCredentials: true,
   });
   api.interceptors.request.use((config) => {
