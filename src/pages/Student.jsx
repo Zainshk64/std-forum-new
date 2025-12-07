@@ -591,7 +591,7 @@ export default function StudentDashboard() {
           </h2>
           <p className="text-gray-600 mb-6 font-medium">{error}</p>
           <button
-            onClick={() => navigate("/login")}
+            onClick={() => navigate("/auth")}
             className="px-6 py-3 bg-gradient-to-r from-purple-600 to-violet-600 text-white rounded-xl font-bold hover:shadow-xl transition-all shadow-lg"
           >
             Go to Login
